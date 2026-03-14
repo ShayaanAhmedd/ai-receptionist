@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --void: #050505;
+    --surface: rgba(255,255,255,0.016);
+    --surface-2: rgba(255,255,255,0.03);
+    --border: rgba(255,255,255,0.048);
+    --border-2: rgba(255,255,255,0.08);
+    --text-primary: rgba(255,255,255,0.88);
+    --text-secondary: rgba(255,255,255,0.45);
+    --text-muted: rgba(255,255,255,0.22);
+    --accent: #8b7cf8;
+    --accent-dim: rgba(139,124,248,0.15);
+    --accent-border: rgba(139,124,248,0.28);
+    --blue: #5dade2;
+  }
+
+  html, body, #root {
+    height: 100%;
+    background: var(--void);
+    color: var(--text-primary);
+    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection { background: rgba(139,124,248,0.22); color: #fff; }
+
+  ::-webkit-scrollbar { width: 3px; height: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+}
+
+@layer components {
+  .void-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+  }
+  .void-panel-hover {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    transition: background 0.45s ease, border-color 0.45s ease;
+  }
+  .void-panel-hover:hover { background: var(--surface-2); border-color: var(--border-2); }
+
+  /* backward-compat aliases */
+  .glass-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; backdrop-filter: blur(12px); }
+  .glass-card-hover { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; backdrop-filter: blur(12px); transition: background 0.45s ease, border-color 0.45s ease; }
+  .glass-card-hover:hover { background: var(--surface-2); border-color: var(--border-2); }
+
+  .sidebar-void {
+    background: rgba(255,255,255,0.008);
+    border-right: 1px solid var(--border);
+    backdrop-filter: blur(24px);
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px; font-weight: 400;
+    color: var(--text-muted);
+    border-left: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-item:hover { color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.022); }
+  .nav-item.active { color: rgba(255,255,255,0.9); background: rgba(139,124,248,0.08); border-left-color: var(--accent); }
+
+  .sys-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 14px; margin-bottom: 6px; opacity: 0.6;
+  }
+
+  .hero-number {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 2.6rem; font-weight: 300;
+    letter-spacing: -0.02em; color: var(--text-primary); line-height: 1;
+  }
+
+  .page-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.35rem; font-weight: 600;
+    color: var(--text-primary); letter-spacing: -0.01em;
+  }
+
+  .section-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 600; color: rgba(255,255,255,0.75); letter-spacing: -0.005em;
+  }
+
+  .mono-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; letter-spacing: 0.06em;
+    color: var(--text-muted); text-transform: uppercase;
+  }
+
+  .label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted);
+  }
+
+  .signal { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .signal-green { background: #34d399; box-shadow: 0 0 8px rgba(52,211,153,0.5); }
+  .signal-amber { background: #fbbf24; box-shadow: 0 0 8px rgba(251,191,36,0.4); }
+  .signal-red   { background: #f87171; box-shadow: 0 0 8px rgba(248,113,113,0.4); }
+  .signal-dim   { background: rgba(255,255,255,0.15); }
+
+  .divider { height: 1px; background: var(--border); width: 100%; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 6px;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.04em;
+    border: 1px solid transparent;
+  }
+  .badge-green  { background: rgba(52,211,153,0.08);  color: #34d399; border-color: rgba(52,211,153,0.18); }
+  .badge-amber  { background: rgba(251,191,36,0.08);  color: #fbbf24; border-color: rgba(251,191,36,0.18); }
+  .badge-violet { background: rgba(139,124,248,0.1);  color: #a78bfa; border-color: rgba(139,124,248,0.2); }
+  .badge-red    { background: rgba(248,113,113,0.08); color: #f87171; border-color: rgba(248,113,113,0.18); }
+
+  .input-field {
+    width: 100%;
+    background: rgba(255,255,255,0.028);
+    border: 1px solid var(--border);
+    border-radius: 9px; padding: 9px 13px;
+    font-size: 13px; color: var(--text-primary); font-family: inherit;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    outline: none;
+  }
+  .input-field::placeholder { color: var(--text-muted); }
+  .input-field:focus { border-color: rgba(139,124,248,0.4); background: rgba(255,255,255,0.036); }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 9px;
+    font-size: 13px; font-weight: 500; color: #fff;
+    background: rgba(139,124,248,0.65);
+    border: 1px solid rgba(139,124,248,0.45);
+    cursor: pointer;
+    transition: background 0.35s ease, border-color 0.35s ease;
+    white-space: nowrap; font-family: inherit; letter-spacing: 0.01em;
+  }
+  .btn-primary:hover  { background: rgba(139,124,248,0.82); box-shadow: 0 0 18px rgba(139,124,248,0.32), 0 0 40px rgba(139,124,248,0.12); }
+  .btn-primary:active { box-shadow: 0 0 8px rgba(139,124,248,0.45); }
+  .btn-primary:disabled { opacity: 0.32; cursor: not-allowed; pointer-events: none; }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 9px;
+    font-size: 13px; font-weight: 400;
+    color: var(--text-secondary);
+    background: transparent; border: 1px solid var(--border);
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    white-space: nowrap; font-family: inherit;
+  }
+  .btn-ghost:hover  { color: var(--text-primary); border-color: var(--border-2); background: rgba(255,255,255,0.03); box-shadow: 0 0 14px rgba(255,255,255,0.04); }
+  .btn-ghost:active { box-shadow: none; }
+
+  .btn-danger {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 9px;
+    font-size: 13px; font-weight: 500;
+    color: #f87171;
+    background: rgba(248,113,113,0.06);
+    border: 1px solid rgba(248,113,113,0.18);
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    white-space: nowrap; font-family: inherit;
+  }
+  .btn-danger:hover { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.3); }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    text-align: left; padding: 10px 14px;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-muted); border-bottom: 1px solid var(--border);
+    font-family: "JetBrains Mono", monospace;
+  }
+  .data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.025);
+    color: var(--text-secondary); vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tbody tr { transition: background 0.2s ease; }
+  .data-table tbody tr:hover { background: rgba(255,255,255,0.018); }
+}

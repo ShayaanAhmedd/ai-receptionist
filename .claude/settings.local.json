@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"/c/Users/zayya/OneDrive/Desktop/AX AI Ventures/4. Others/ai-receptionist\" -maxdepth 2 -type f \\\\\\( -name \"README.md\" -o -name \"CLAUDE.md\" -o -name \".cursorrules\" -o -name \"package.json\" -o -name \".env*\" \\\\\\) 2>/dev/null | head -20)",
+      "Bash(find \"/c/Users/zayya/OneDrive/Desktop/AX AI Ventures/4. Others/ai-receptionist/frontend\" -type f -name \"*.json\" -o -name \"*.md\" -o -name \"*.ts\" -o -name \"*.tsx\" -o -name \"*.js\" -o -name \"*.jsx\" 2>/dev/null | head -30)",
+      "Bash(tree -L 3 \"/c/Users/zayya/OneDrive/Desktop/AX AI Ventures/4. Others/ai-receptionist/backend\" -I node_modules 2>/dev/null || find \"/c/Users/zayya/OneDrive/Desktop/AX AI Ventures/4. Others/ai-receptionist/backend\" -not -path \"*/node_modules/*\" -type f -name \"*.js\" | sort)"
+    ]
+  }
+}
